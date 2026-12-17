@@ -15,7 +15,8 @@ npm i @fastify/redis
 ### Compatibility
 | Plugin version | Fastify version |
 | ---------------|-----------------|
-| `>=7.x`        | `^5.x`          |
+| `>=10.x`       | `^6.x`          |
+| `>=7.x <10.x`  | `^5.x`          |
 | `^6.x`         | `^4.x`          |
 | `>=4.x <6.x`   | `^3.x`          |
 | `^3.x`         | `^2.x`          |
