@@ -41,7 +41,7 @@ test('fastify.redis should support url', async (t) => {
       t.assert.deepStrictEqual(path, 'redis://127.0.0.1')
       t.assert.deepStrictEqual(Object.keys(options).sort(), ['clientInfoTag', 'otherOption'])
       t.assert.deepStrictEqual(options.otherOption, 'foo')
-      t.assert.match(options.clientInfoTag, /^fastify-redis_v\d+\.\d+\.\d+$/)
+      t.assert.match(options.clientInfoTag, /^fastify-redis_v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
       this.quit = () => {}
       this.info = cb => cb(null, 'info')
       this.on = function (name, handler) {
@@ -442,7 +442,7 @@ test('should use default clientInfoTag when not provided', async (t) => {
 
   const fastifyRedis = proxyquire('..', {
     ioredis: function Redis (options) {
-      t.assert.match(options.clientInfoTag, /^fastify-redis_v\d+\.\d+\.\d+$/)
+      t.assert.match(options.clientInfoTag, /^fastify-redis_v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
       this.quit = () => {}
       this.info = cb => cb(null, 'info')
       this.on = function (name, handler) {
@@ -520,7 +520,7 @@ test('should use default clientInfoTag with url option', async (t) => {
 
   const fastifyRedis = proxyquire('..', {
     ioredis: function Redis (_url, options) {
-      t.assert.match(options.clientInfoTag, /^fastify-redis_v\d+\.\d+\.\d+$/)
+      t.assert.match(options.clientInfoTag, /^fastify-redis_v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
       this.quit = () => {}
       this.info = cb => cb(null, 'info')
       this.on = function (name, handler) {
